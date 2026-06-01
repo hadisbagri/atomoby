@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتیازدهی محتوا — اتوموبی</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,'Segoe UI',sans-serif;background:#F0F4F8;color:#1A1A1A;direction:rtl;min-height:100vh;font-size:13px}
+
+/* HEADER */
+.hdr{background:#1B3A6B;color:#fff;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.hdr-title{font-size:15px;font-weight:bold}
+.hdr-sub{font-size:10px;color:#99AABB;margin-top:1px}
+.hdr-right{display:flex;align-items:center;gap:8px}
+.total-pill{background:#E8500A;color:#fff;font-size:22px;font-weight:bold;border-radius:40px;padding:2px 14px;min-width:60px;text-align:center;transition:background .3s}
+.key-btn{font-size:10px;padding:4px 9px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-family:inherit}
+.key-btn.ok{border-color:#4ADE80;color:#4ADE80}
+.key-btn.bad{border-color:#F87171;color:#F87171}
+
+/* TABS */
+.tab-bar{display:flex;gap:2px;padding:12px 14px 0;max-width:960px;margin:0 auto}
+.tab-btn{padding:8px 14px;font-size:12px;border-radius:8px 8px 0 0;cursor:pointer;color:#6B7280;font-weight:bold;background:#E5E7EB;border:none;font-family:inherit;transition:all .2s}
+.tab-btn.active{background:#fff;color:#1B3A6B}
+
+.wrap{max-width:960px;margin:0 auto;padding:0 14px 80px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* CARD */
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.card.top{margin-top:12px}
+.card-title{font-size:13px;font-weight:bold;color:#1B3A6B;margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid #E8500A;display:flex;align-items:center;gap:6px}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+label{font-size:10px;color:#6B7280;font-weight:bold;display:block;margin-bottom:3px}
+input[type=text],select,textarea{width:100%;border:1px solid #D1D5DB;border-radius:6px;padding:7px 9px;font-family:inherit;font-size:12px;direction:rtl;background:#FAFAFA;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1B3A6B;background:#fff}
+textarea{resize:vertical;line-height:1.6}
+
+/* PAGE TYPE SELECTOR */
+.page-types{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pt-btn{padding:7px 14px;border:1.5px solid #E5E7EB;border-radius:8px;background:#fff;cursor:pointer;font-family:inherit;font-size:12px;color:#6B7280;transition:all .2s;font-weight:500}
+.pt-btn.active{border-color:#1B3A6B;background:#1B3A6B;color:#fff}
+.pt-btn:hover:not(.active){border-color:#1B3A6B;color:#1B3A6B}
+
+/* FORMAT TAG */
+.fmt-select-wrap{display:none}.fmt-select-wrap.show{display:block}
+.fmt-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fmt-tag{padding:3px 10px;border-radius:12px;background:#EFF6FF;color:#1B3A6B;font-size:11px;border:1px solid #BFDBFE;cursor:pointer;transition:all .15s}
+.fmt-tag:hover,.fmt-tag.active{background:#1B3A6B;color:#fff;border-color:#1B3A6B}
+
+/* MODE */
+.mode-bar{display:flex;gap:6px;background:#F3F4F6;border-radius:8px;padding:3px;margin-bottom:12px}
+.mode-btn{flex:1;padding:7px;border:none;border-radius:6px;font-size:12px;font-weight:bold;cursor:pointer;font-family:inherit;transition:all .2s;background:transparent;color:#6B7280}
+.mode-btn.active{background:#fff;color:#1B3A6B;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+/* AI PANEL */
+.ai-panel{display:none;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px;margin-bottom:12px}
+.ai-panel.show{display:block}
+.btn-ai{width:100%;padding:10px;background:#1B3A6B;color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s;margin-top:8px}
+.btn-ai:hover:not(:disabled){background:#E8500A}
+.btn-ai:disabled{background:#9CA3AF;cursor:not-allowed}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite;display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-status{font-size:11px;color:#374151;margin-top:6px;text-align:center;min-height:14px}
+
+/* LEVEL TABS */
+.level-tabs{display:flex;gap:4px;margin-bottom:10px}
+.level-tab{flex:1;padding:6px;text-align:center;border-radius:6px;font-size:11px;font-weight:bold;cursor:pointer;border:1.5px solid #E5E7EB;background:#fff;color:#6B7280;transition:all .2s}
+.level-tab.l70{border-color:#1A7A4A;color:#1A7A4A}
+.level-tab.l90{border-color:#D97706;color:#D97706}
+.level-tab.active.l70{background:#1A7A4A;color:#fff}
+.level-tab.active.l90{background:#D97706;color:#fff}
+
+/* SECTION */
+.sec-block{margin-bottom:10px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.sec-hdr{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;color:#fff;cursor:pointer;user-select:none}
+.sec-hdr-info{display:flex;align-items:center;gap:8px}
+.sec-hdr-title{font-size:13px;font-weight:bold}
+.sec-level-tag{font-size:9px;background:rgba(255,255,255,.2);border-radius:10px;padding:1px 7px}
+.sec-hdr-score{font-size:16px;font-weight:bold;opacity:.9}
+.sec-body{padding:8px 12px 12px}
+
+/* CRITERION */
+.crit{border:1.5px solid #E5E7EB;border-radius:8px;padding:10px;margin-top:7px;transition:border-color .2s;background:#FAFAFA}
+.crit.has-ai{border-color:#BFDBFE;background:#F8FBFF}
+.crit.l90-crit{border-right:3px solid #D97706}
+.crit-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.crit-info{flex:1}
+.crit-label{font-size:12px;font-weight:bold;color:#1A1A1A;display:flex;align-items:center;gap:5px}
+.lvl-badge{font-size:9px;border-radius:8px;padding:1px 6px;font-weight:bold;flex-shrink:0}
+.lvl-badge.l70{background:#D1FAE5;color:#065F46}
+.lvl-badge.l90{background:#FEF3C7;color:#92400E}
+.lvl-badge.team{background:#EDE9FE;color:#5B21B6}
+.crit-note{font-size:10px;color:#9CA3AF;margin-top:2px}
+.crit-right{display:flex;flex-direction:column;align-items:center;gap:1px;flex-shrink:0}
+.score-disp{font-size:24px;font-weight:bold;line-height:1;text-align:center;min-width:32px}
+.score-max{font-size:9px;color:#9CA3AF;text-align:center}
+input[type=range]{width:80px;cursor:pointer;accent-color:#1B3A6B;height:4px}
+
+/* AI REASON */
+.ai-reason{font-size:10px;color:#1E40AF;background:#EFF6FF;border-right:3px solid #93C5FD;padding:5px 8px;border-radius:4px;margin:5px 0;line-height:1.55;display:none}
+.ai-reason.show{display:block}
+.ai-reason::before{content:'🤖 ';font-size:9px}
+
+/* RUBRIC */
+.rub-toggle{font-size:9px;color:#9CA3AF;cursor:pointer;display:inline-block;padding:1px 6px;border:1px solid #E5E7EB;border-radius:4px;margin-top:3px;transition:all .15s}
+.rub-toggle:hover{border-color:#1B3A6B;color:#1B3A6B}
+.rub-box{display:none;margin-top:7px;border:1px solid #E5E7EB;border-radius:6px;overflow:hidden;background:#fff}
+.rub-box.open{display:block}
+.rub-row{display:grid;grid-template-columns:50px 32px 1fr;border-bottom:.5px solid #F3F4F6}
+.rub-row:last-child{border-bottom:none}
+.r-score{font-size:10px;font-weight:700;padding:5px 6px;text-align:center;display:flex;align-items:center;justify-content:center}
+.r-bar-col{padding:5px 3px;display:flex;align-items:center;justify-content:center}
+.r-bar{width:24px;height:4px;background:#E5E7EB;border-radius:2px;overflow:hidden}
+.r-fill{height:100%;border-radius:2px}
+.r-desc{font-size:10px;color:#374151;padding:5px 7px;line-height:1.5;display:flex;align-items:center}
+
+/* PROGRESS */
+.pbar{height:3px;background:#E5E7EB;border-radius:2px;margin-top:3px;overflow:hidden}
+.pfill{height:100%;border-radius:2px;transition:width .3s}
+
+/* ELEMENTS SECTION */
+.elements-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px;margin-top:8px}
+.elem-item{border:1.5px solid #E5E7EB;border-radius:8px;padding:8px;cursor:pointer;transition:all .15s;background:#fff;text-align:center}
+.elem-item:hover{border-color:#1B3A6B}
+.elem-item.checked.writer{border-color:#1A7A4A;background:#F0FAF4}
+.elem-item.checked.team{border-color:#6D28D9;background:#F5F3FF}
+.elem-icon{font-size:18px;margin-bottom:3px}
+.elem-name{font-size:10px;font-weight:bold;color:#1A1A1A;margin-bottom:2px}
+.elem-note{font-size:9px;color:#9CA3AF}
+.elem-toggle{display:flex;gap:4px;justify-content:center;margin-top:4px}
+.elem-btn{font-size:9px;padding:2px 6px;border-radius:8px;border:1px solid #E5E7EB;cursor:pointer;font-family:inherit;background:#fff;color:#6B7280;transition:all .15s}
+.elem-btn.w.active{background:#1A7A4A;color:#fff;border-color:#1A7A4A}
+.elem-btn.t.active{background:#6D28D9;color:#fff;border-color:#6D28D9}
+
+/* REDLINES */
+.redline-card{background:#FDF2F2;border:2px solid #C0392B;border-radius:10px;padding:12px;margin-bottom:10px}
+.rl-title{color:#C0392B;font-weight:bold;font-size:12px;margin-bottom:8px}
+.rl-item{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;cursor:pointer}
+.rl-item input{margin-top:1px;accent-color:#C0392B;flex-shrink:0}
+.rl-item label{cursor:pointer;font-size:11px;line-height:1.5}
+.rl-item.checked label{text-decoration:line-through;color:#9CA3AF}
+.rl-warn{background:#C0392B;color:#fff;border-radius:6px;padding:6px;font-size:11px;font-weight:bold;margin-top:7px;text-align:center;display:none}
+.rl-warn.show{display:block}
+
+/* VERDICT */
+.verdict-row{display:flex;align-items:center;justify-content:space-between;background:#F9FAFB;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+.verdict-chip{font-size:13px;font-weight:bold;border-radius:20px;padding:4px 14px}
+.writer-score-note{font-size:11px;color:#6B7280;margin-top:4px}
+
+/* SAVE */
+.btn-save{width:100%;padding:12px;border:none;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit;transition:background .2s;margin-top:4px;background:#1A7A4A;color:#fff}
+.btn-save:hover{background:#15623B}
+
+/* HISTORY */
+.hist-filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.hist-filter{font-size:11px;padding:5px 12px;border-radius:16px;border:1px solid #E5E7EB;background:#fff;cursor:pointer;font-family:inherit;color:#6B7280;transition:all .15s}
+.hist-filter.active{background:#1B3A6B;color:#fff;border-color:#1B3A6B}
+.hist-row{background:#fff;border-radius:8px;padding:10px 14px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);cursor:pointer;transition:background .15s}
+.hist-row:hover{background:#F9FAFB}
+.hist-main{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hist-title{font-weight:bold;font-size:12px;margin-bottom:3px}
+.hist-meta{color:#9CA3AF;font-size:10px}
+.hist-badge{font-size:16px;font-weight:bold;border-radius:20px;padding:2px 10px;color:#fff;flex-shrink:0}
+.hist-versions{margin-top:6px;border-top:1px solid #F3F4F6;padding-top:6px}
+.ver-row{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:10px;color:#6B7280}
+.ver-badge{font-size:10px;font-weight:bold;border-radius:10px;padding:1px 7px;color:#fff}
+.ver-arrow{color:#9CA3AF}
+
+/* WRITER STATS */
+.writer-card{background:#fff;border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.writer-name{font-size:14px;font-weight:bold;color:#1B3A6B;margin-bottom:8px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.stat-box{background:#F9FAFB;border-radius:8px;padding:8px;text-align:center}
+.stat-num{font-size:20px;font-weight:bold;color:#1B3A6B}
+.stat-label{font-size:9px;color:#6B7280;margin-top:2px}
+.type-bar{margin-top:8px}
+.type-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:10px}
+.type-name{width:80px;color:#374151;flex-shrink:0}
+.type-fill{height:6px;border-radius:3px;background:#1B3A6B;min-width:4px}
+.type-score{color:#6B7280;margin-right:4px}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:14px;padding:22px;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.25);direction:rtl}
+.modal-title{font-size:15px;font-weight:bold;color:#1B3A6B;margin-bottom:5px}
+.modal-sub{font-size:11px;color:#6B7280;margin-bottom:14px;line-height:1.6}
+.modal-sub a{color:#1B3A6B}
+.inp-wrap{position:relative;margin-bottom:8px}
+.modal-inp{width:100%;border:1.5px solid #D1D5DB;border-radius:7px;padding:9px 11px;font-family:monospace;font-size:12px;direction:ltr;background:#FAFAFA}
+.modal-inp:focus{outline:none;border-color:#1B3A6B}
+.eye-btn{position:absolute;left:9px;top:50%;transform:translateY(-50%);cursor:pointer;color:#9CA3AF;font-size:14px;background:none;border:none}
+.modal-note{font-size:10px;color:#9CA3AF;background:#F9FAFB;border-radius:6px;padding:7px;margin-bottom:12px;line-height:1.6}
+.modal-btns{display:flex;gap:7px}
+.btn-confirm{flex:1;padding:9px;background:#1B3A6B;color:#fff;border:none;border-radius:7px;font-size:13px;font-weight:bold;cursor:pointer;font-family:inherit;transition:background .2s}
+.btn-confirm:hover{background:#E8500A}
+.btn-cancel{padding:9px 13px;background:#F3F4F6;color:#6B7280;border:none;border-radius:7px;font-size:13px;cursor:pointer;font-family:inherit}
+
+.empty{text-align:center;color:#9CA3AF;padding:40px;font-size:13px}
+
+/* SETTINGS */
+.setting-crit{border:1.5px solid #E5E7EB;border-radius:8px;padding:10px;margin-bottom:8px;background:#FAFAFA;transition:border-color .2s}
+.setting-crit:hover{border-color:#1B3A6B}
+.setting-crit-header{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.setting-crit-id{font-size:11px;font-weight:bold;color:#6B7280;background:#F3F4F6;border-radius:4px;padding:2px 7px;flex-shrink:0}
+.setting-row{display:grid;grid-template-columns:1fr 1fr 1fr 60px;gap:8px;align-items:end;margin-bottom:6px}
+.setting-row-2{display:grid;grid-template-columns:1fr 60px;gap:8px;align-items:end}
+.setting-inp{width:100%;border:1px solid #D1D5DB;border-radius:5px;padding:6px 8px;font-family:inherit;font-size:11px;direction:rtl;background:#fff}
+.setting-inp:focus{outline:none;border-color:#1B3A6B}
+.setting-sel{width:100%;border:1px solid #D1D5DB;border-radius:5px;padding:6px 8px;font-family:inherit;font-size:11px;direction:rtl;background:#fff}
+.del-btn{background:#FEE2E2;color:#C0392B;border:1px solid #FECACA;border-radius:5px;padding:5px 8px;cursor:pointer;font-size:11px;font-family:inherit;white-space:nowrap}
+.del-btn:hover{background:#C0392B;color:#fff}
+.total-indicator{font-size:12px;font-weight:bold;padding:6px 12px;border-radius:6px;display:inline-block;margin-bottom:8px}
+.total-ok{background:#D1FAE5;color:#065F46}
+.total-bad{background:#FEE2E2;color:#C0392B}
+.rl-setting-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rl-setting-inp{flex:1;border:1px solid #D1D5DB;border-radius:5px;padding:6px 8px;font-family:inherit;font-size:11px;direction:rtl;background:#fff}
+.rl-setting-inp:focus{outline:none;border-color:#C0392B}
+
+/* RUBRIC EDITOR */
+.rub-editor{margin-top:8px;border:1px solid #E5E7EB;border-radius:6px;overflow:hidden}
+.rub-editor-hdr{background:#F9FAFB;padding:5px 10px;display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:bold;color:#6B7280;cursor:pointer;user-select:none;border-bottom:1px solid #E5E7EB}
+.rub-editor-hdr:hover{background:#F3F4F6}
+.rub-editor-body{display:none;padding:8px 10px}
+.rub-editor-body.open{display:block}
+.rub-col-labels{display:grid;grid-template-columns:68px 42px 32px 1fr 26px;gap:4px;margin-bottom:3px}
+.rub-col-lbl{font-size:9px;color:#9CA3AF;font-weight:bold;text-align:center}
+.rub-col-lbl:nth-child(4){text-align:right}
+.rub-erow{display:grid;grid-template-columns:68px 42px 32px 1fr 26px;gap:4px;align-items:center;margin-bottom:4px}
+.rub-erow input[type=text]{width:100%;border:1px solid #E5E7EB;border-radius:4px;padding:3px 5px;font-family:inherit;font-size:10px;direction:rtl;background:#fff}
+.rub-erow input[type=text]:focus{outline:none;border-color:#1B3A6B}
+.rub-erow input[type=number]{width:100%;border:1px solid #E5E7EB;border-radius:4px;padding:3px 4px;font-family:inherit;font-size:10px;text-align:center;direction:ltr;background:#fff}
+.rub-erow input[type=number]:focus{outline:none;border-color:#1B3A6B}
+.color-picker-wrap{display:flex;align-items:center;justify-content:center}
+.color-dot{width:18px;height:18px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #D1D5DB;flex-shrink:0;transition:box-shadow .15s}
+.color-dot:hover{box-shadow:0 0 0 2px #1B3A6B}
+.rub-del{background:#FEE2E2;color:#C0392B;border:none;border-radius:3px;width:22px;height:22px;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rub-del:hover{background:#C0392B;color:#fff}
+.btn-add-rub{background:#EFF6FF;color:#1B3A6B;border:1px solid #BFDBFE;border-radius:5px;padding:3px 9px;font-family:inherit;font-size:10px;cursor:pointer;margin-top:3px}
+.btn-add-rub:hover{background:#1B3A6B;color:#fff}
+.color-menu{position:absolute;z-index:500;background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:6px;display:flex;gap:5px;flex-wrap:wrap;width:120px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.color-option{width:20px;height:20px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);transition:transform .1s}
+.color-option:hover{transform:scale(1.2)}
+@media(max-width:580px){.g2,.g3,.g4{grid-template-columns:1fr}.stat-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <div class="hdr-title">✍️ امتیازدهی محتوا — اتوموبی</div>
+    <div class="hdr-sub">دستی یا AI · دو سطح · نویسنده + تیم</div>
+  </div>
+  <div class="hdr-right">
+    <button class="key-btn bad" id="keyBtn" onclick="openKeyModal()">🔑 API Key</button>
+    <div class="total-pill" id="totalPill">—</div>
+  </div>
+</div>
+
+<!-- KEY MODAL -->
+<div class="overlay" id="keyOverlay">
+  <div class="modal">
+    <div class="modal-title">🔑 Anthropic API Key</div>
+    <div class="modal-sub">از <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> می‌توانی بسازی.</div>
+    <div class="inp-wrap">
+      <input type="password" class="modal-inp" id="keyInp" placeholder="sk-ant-..." autocomplete="off" onkeydown="if(event.key==='Enter')confirmKey()">
+      <button class="eye-btn" onclick="toggleEye()">👁</button>
+    </div>
+    <div class="modal-note">🔒 Key فقط در این مرورگر ذخیره می‌شود و مستقیم به Anthropic API ارسال می‌شود.</div>
+    <div class="modal-btns">
+      <button class="btn-confirm" onclick="confirmKey()">ذخیره</button>
+      <button class="btn-cancel" id="keyCancelBtn" onclick="document.getElementById('keyOverlay').classList.remove('show')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="switchTab('score')">📝 امتیازدهی</button>
+  <button class="tab-btn" onclick="switchTab('history')">📊 تاریخچه</button>
+  <button class="tab-btn" onclick="switchTab('writers')">👤 نویسنده‌ها</button>
+  <button class="tab-btn" onclick="switchTab('settings')">⚙️ تنظیمات</button>
+</div>
+
+<div class="wrap">
+
+<!-- ══ SCORE TAB ══ -->
+<div class="tab-panel active" id="tab-score">
+
+  <!-- META -->
+  <div class="card top">
+    <div class="card-title">📌 اطلاعات محتوا</div>
+    <div class="g2">
+      <div><label>عنوان مقاله / صفحه *</label><input type="text" id="meta-title" placeholder="مثال: بهترین لاستیک ایرانی برای پراید"></div>
+      <div><label>نویسنده *</label><input type="text" id="meta-writer" placeholder="نام نویسنده" list="writersList"><datalist id="writersList"></datalist></div>
+    </div>
+    <div class="g2">
+      <div><label>لینک (اختیاری)</label><input type="text" id="meta-url" placeholder="https://..."></div>
+      <div><label>شناسه مقاله (برای ویرایش)</label><input type="text" id="meta-articleid" placeholder="مثال: article-001 — برای ردیابی نسخه‌ها"></div>
+    </div>
+
+    <label style="margin-bottom:6px;display:block">نوع صفحه *</label>
+    <div class="page-types" id="pageTypes">
+      <button class="pt-btn" onclick="setPageType('product')">🛒 صفحه محصول</button>
+      <button class="pt-btn" onclick="setPageType('category')">📂 دسته‌بندی</button>
+      <button class="pt-btn" onclick="setPageType('landing')">🎯 لندینگ / هوم‌پیج</button>
+      <button class="pt-btn" onclick="setPageType('blog')">📝 بلاگ‌پست</button>
+    </div>
+
+    <div class="fmt-select-wrap" id="fmtWrap">
+      <label style="margin-bottom:4px;display:block">فرمت محتوا</label>
+      <div class="fmt-tags" id="fmtTags"></div>
+    </div>
+  </div>
+
+  <!-- REDLINES -->
+  <div class="redline-card">
+    <div class="rl-title">🚫 خطوط قرمز — وجود هر کدام = رد فوری</div>
+    <div id="rlContainer"></div>
+    <div class="rl-warn" id="rlWarn">⛔ خط قرمز دارد — بدون امتیاز برگردان</div>
+  </div>
+
+  <!-- MODE -->
+  <div class="card" style="padding:12px">
+    <div class="mode-bar">
+      <button class="mode-btn active" id="modeManual" onclick="setMode('manual')">✏️ دستی</button>
+      <button class="mode-btn" id="modeAI" onclick="setMode('ai')">🤖 با کمک AI</button>
+    </div>
+    <div class="ai-panel" id="aiPanel">
+      <label style="font-size:11px;color:#374151;display:block;margin-bottom:5px">متن مقاله را paste کنید:</label>
+      <textarea id="contentInput" rows="5" placeholder="متن را اینجا paste کنید..."></textarea>
+      <div style="font-size:9px;color:#9CA3AF;text-align:left;margin-top:2px" id="charCount">۰ کاراکتر</div>
+      <button class="btn-ai" id="aiBtn" onclick="runAI()">🤖 دریافت پیشنهاد AI</button>
+      <div class="ai-status" id="aiStatus"></div>
+    </div>
+  </div>
+
+  <!-- LEVEL FILTER -->
+  <div class="card" style="padding:10px 14px">
+    <div style="font-size:11px;color:#6B7280;margin-bottom:6px">نمایش معیارها:</div>
+    <div class="level-tabs">
+      <div class="level-tab l70 active" onclick="setLevelFilter('all')">همه معیارها</div>
+      <div class="level-tab l70" onclick="setLevelFilter('70')">✓ سطح ۷۰ — قابل انتشار</div>
+      <div class="level-tab l90" onclick="setLevelFilter('90')">★ سطح ۹۰ — هدف</div>
+    </div>
+    <div style="font-size:10px;color:#6B7280;margin-top:4px">
+      <span style="background:#D1FAE5;color:#065F46;border-radius:8px;padding:1px 6px;font-size:9px;font-weight:bold">۷۰</span> معیارهای ضروری برای انتشار &nbsp;|&nbsp;
+      <span style="background:#FEF3C7;color:#92400E;border-radius:8px;padding:1px 6px;font-size:9px;font-weight:bold">۹۰</span> معیارهای ارتقای کیفیت &nbsp;|&nbsp;
+      <span style="background:#EDE9FE;color:#5B21B6;border-radius:8px;padding:1px 6px;font-size:9px;font-weight:bold">تیم</span> در اختیار تیم (نه نویسنده)
+    </div>
+  </div>
+
+  <!-- SECTIONS -->
+  <div id="sectionsContainer"></div>
+
+  <!-- ELEMENTS -->
+  <div class="card">
+    <div class="card-title">🧩 عناصر محتوا</div>
+    <div style="font-size:10px;color:#6B7280;margin-bottom:8px">
+      <span style="color:#1A7A4A">●</span> نویسنده اضافه کرده &nbsp;|&nbsp;
+      <span style="color:#6D28D9">●</span> تیم اضافه کرده (دست نویسنده نیست)
+    </div>
+    <div class="elements-grid" id="elementsGrid"></div>
+  </div>
+
+  <!-- NOTES + VERDICT -->
+  <div class="card">
+    <div class="card-title">💬 نتیجه و بازخورد</div>
+    <div class="verdict-row" id="verdictRow">
+      <div>
+        <div style="font-size:11px;color:#6B7280;margin-bottom:4px">امتیاز نهایی:</div>
+        <div id="verdictChip" class="verdict-chip" style="background:#E5E7EB;color:#6B7280;display:inline-block">—</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:11px;color:#6B7280">امتیاز نویسنده (بدون عناصر تیم)</div>
+        <div id="writerScorePill" style="font-size:18px;font-weight:bold;color:#1B3A6B">—</div>
+      </div>
+    </div>
+    <div style="font-size:10px;color:#9CA3AF;margin-bottom:10px" id="levelNote"></div>
+    <label>بازخورد ویراستار برای نویسنده</label>
+    <textarea id="editorNote" rows="2" placeholder="نکات مهم برای نویسنده..." style="margin-top:5px"></textarea>
+  </div>
+
+  <button class="btn-save" onclick="saveRecord()">💾 ذخیره امتیاز</button>
+
+</div><!-- /tab-score -->
+
+<!-- ══ HISTORY TAB ══ -->
+<div class="tab-panel" id="tab-history" style="padding-top:12px">
+  <div class="hist-filters">
+    <button class="hist-filter active" onclick="filterHistory('all',this)">همه</button>
+    <div id="writerFilters"></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap" id="typeFilters">
+    <button class="hist-filter active" onclick="filterByType('all',this)">همه نوع</button>
+    <button class="hist-filter" onclick="filterByType('product',this)">🛒 محصول</button>
+    <button class="hist-filter" onclick="filterByType('category',this)">📂 دسته‌بندی</button>
+    <button class="hist-filter" onclick="filterByType('landing',this)">🎯 لندینگ</button>
+    <button class="hist-filter" onclick="filterByType('blog',this)">📝 بلاگ</button>
+  </div>
+  <div style="display:flex;gap:6px;justify-content:flex-end;margin-bottom:10px">
+    <button onclick="exportCSV()" style="background:#1B3A6B;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-family:inherit;font-size:11px;cursor:pointer">⬇ CSV</button>
+    <button onclick="clearHist()" style="background:#EF4444;color:#fff;border:none;border-radius:6px;padding:6px 12px;font-family:inherit;font-size:11px;cursor:pointer">🗑 پاک کردن</button>
+  </div>
+  <div id="historyList"></div>
+</div>
+
+<!-- ══ WRITERS TAB ══ -->
+<div class="tab-panel" id="tab-writers" style="padding-top:12px">
+  <div id="writersList2"></div>
+</div>
+
+<!-- ══ SETTINGS TAB ══ -->
+<div class="tab-panel" id="tab-settings" style="padding-top:12px">
+
+  <div class="card">
+    <div class="card-title">⚙️ ویرایش معیارها</div>
+    <div style="font-size:11px;color:#6B7280;margin-bottom:12px;line-height:1.6">
+      می‌توانی وزن، لیبل، سطح، و یادداشت هر معیار را تغییر دهی. تغییرات دائمی ذخیره می‌شوند.
+      <br>جمع وزن‌ها باید ۱۰۰ باشد — بعد از ذخیره خودکار بررسی می‌شود.
+    </div>
+    <div id="settingsCriteria"></div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="addCriterion()" style="background:#1A7A4A;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-family:inherit;font-size:12px;font-weight:bold;cursor:pointer">+ افزودن معیار جدید</button>
+      <button onclick="saveSettings()" style="background:#1B3A6B;color:#fff;border:none;border-radius:7px;padding:8px 16px;font-family:inherit;font-size:12px;font-weight:bold;cursor:pointer">💾 ذخیره تغییرات</button>
+      <button onclick="resetSettings()" style="background:#F3F4F6;color:#6B7280;border:none;border-radius:7px;padding:8px 16px;font-family:inherit;font-size:12px;cursor:pointer">↩ بازگشت به پیش‌فرض</button>
+    </div>
+    <div id="settingsMsg" style="margin-top:8px;font-size:11px;min-height:16px"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🚫 ویرایش خطوط قرمز</div>
+    <div id="settingsRedlines"></div>
+    <button onclick="addRedline()" style="margin-top:8px;background:#C0392B;color:#fff;border:none;border-radius:7px;padding:7px 14px;font-family:inherit;font-size:12px;cursor:pointer">+ افزودن خط قرمز</button>
+  </div>
+
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ══ CONSTANTS ══════════════════════════════════════════════════════════════════
+
+const PAGE_TYPES = {
+  product:  { label:'صفحه محصول', icon:'🛒' },
+  category: { label:'دسته‌بندی', icon:'📂' },
+  landing:  { label:'لندینگ / هوم‌پیج', icon:'🎯' },
+  blog:     { label:'بلاگ‌پست', icon:'📝' },
+};
+
+const BLOG_FORMATS = [
+  {id:'howto',label:'How-to'},{id:'tutorial',label:'Tutorial'},{id:'stepbystep',label:'گام‌به‌گام'},
+  {id:'beginners',label:'راهنمای مبتدیان'},{id:'checklist',label:'چک‌لیست'},{id:'bestpractice',label:'Best Practice'},
+  {id:'analysis',label:'تحلیل'},{id:'casestudy',label:'Case Study'},{id:'comparison',label:'مقایسه'},
+  {id:'review',label:'بررسی'},{id:'opinion',label:'نظر و دیدگاه'},{id:'qa',label:'پرسش و پاسخ'},
+  {id:'glossary',label:'واژه‌نامه'},{id:'definition',label:'تعریف'},{id:'interview',label:'مصاحبه'},
+  {id:'experiment',label:'آزمایش'},{id:'data',label:'داده و آمار'},{id:'report',label:'گزارش'},
+];
+
+const REDLINES = [
+  'مقدمه بیش از ۱۵۰ کلمه بدون پاسخ به اینتنت کاربر',
+  'کپی مستقیم از سایت دیگر (حتی یک پاراگراف)',
+  'نتیجه‌گیری که فقط تشکر و دعوت به کامنت است',
+  'اطلاعات فنی اشتباه — سایز غلط، مدل غلط، قیمت منسوخ',
+  'صفحه دسته‌بندی که ۵۰ کلمه اول درباره سایت است نه محصول',
+  'محتوای YMYL (ترمز، تعلیق) بدون هشدار ایمنی',
+  'صفر تمایز از رقبا — می‌شد عیناً در سایت رقیب منتشر شود',
+];
+
+// Elements: type = 'writer' | 'team'
+const ELEMENTS = [
+  {id:'img_stock',icon:'🖼️',name:'عکس (گوگل/استوک)',note:'دست نویسنده',level:'70',team:false},
+  {id:'img_unique',icon:'📸',name:'عکس یونیک',note:'دست تیم عکاسی',level:'90',team:true},
+  {id:'infographic',icon:'📊',name:'اینفوگرافیک',note:'دست تیم گرافیک',level:'90',team:true},
+  {id:'table',icon:'📋',name:'جدول',note:'دست نویسنده',level:'70',team:false},
+  {id:'comparison_table',icon:'⚖️',name:'جدول مقایسه',note:'دست نویسنده',level:'90',team:false},
+  {id:'warning_box',icon:'⚠️',name:'باکس هشدار',note:'دست نویسنده',level:'70',team:false},
+  {id:'tip_box',icon:'💡',name:'باکس نکته',note:'دست نویسنده',level:'70',team:false},
+  {id:'video',icon:'🎬',name:'ویدیو',note:'دست تیم محتوا',level:'90',team:true},
+  {id:'chart',icon:'📈',name:'نمودار',note:'دست نویسنده',level:'90',team:false},
+  {id:'checklist_elem',icon:'✅',name:'چک‌لیست',note:'دست نویسنده',level:'70',team:false},
+  {id:'faq',icon:'❓',name:'FAQ',note:'دست نویسنده',level:'70',team:false},
+  {id:'toc',icon:'📑',name:'فهرست مطالب',note:'دست نویسنده',level:'70',team:false},
+  {id:'downloadable',icon:'📥',name:'فایل دانلودی',note:'دست تیم',level:'90',team:true},
+  {id:'author_box',icon:'👤',name:'باکس نویسنده',note:'دست تیم',level:'70',team:true},
+  {id:'cta',icon:'🔴',name:'CTA',note:'دست نویسنده',level:'70',team:false},
+];
+
+// RUBRICS
+const RUBRICS = {
+  A1:[{range:'۰–۲',pct:20,color:'#EF4444',desc:'جمله اول کاملاً بی‌ربط یا درباره معرفی سایت است'},{range:'۳–۴',pct:35,color:'#F97316',desc:'مرتبط است اما مقدمه‌چینی کلی دارد'},{range:'۵–۶',pct:55,color:'#EAB308',desc:'به موضوع می‌رسد ولی دقیقاً سوال کاربر را نمی‌گوید'},{range:'۷–۸',pct:75,color:'#22C55E',desc:'مستقیم به سوال یا مشکل کاربر وصل است'},{range:'۹–۱۰',pct:95,color:'#16A34A',desc:'دقیقاً مشکل را نام می‌برد — کاربر در ۵ ثانیه مطمئن است'}],
+  A2:[{range:'۰–۲',pct:20,color:'#EF4444',desc:'ساختار نامنطقی'},{range:'۳–۴',pct:44,color:'#F97316',desc:'کلی منطقی ولی برای این فرمت مناسب نیست'},{range:'۵–۶',pct:69,color:'#EAB308',desc:'منطقی اما چیدمان ایده‌آل نیست'},{range:'۷–۸',pct:94,color:'#16A34A',desc:'دقیقاً برای این فرمت طراحی شده'}],
+  A3:[{range:'۰–۱',pct:10,color:'#EF4444',desc:'ندارد یا فقط تشکر است'},{range:'۲–۳',pct:36,color:'#F97316',desc:'وجود دارد اما توصیه مبهم است'},{range:'۴–۵',pct:64,color:'#EAB308',desc:'توصیه دارد ولی برای چه کسی مشخص نیست'},{range:'۶–۷',pct:93,color:'#16A34A',desc:'توصیه مشخص (برای X گزینه Y) + قدم بعدی'}],
+  A4:[{range:'۰–۱',pct:15,color:'#EF4444',desc:'آشکارا پر از جملات بی‌ارزش'},{range:'۲–۳',pct:50,color:'#EAB308',desc:'بعضی بخش‌ها پرکن دارند'},{range:'۴–۵',pct:90,color:'#16A34A',desc:'هر جمله اطلاعات دارد'}],
+  B1:[{range:'۰–۲',pct:15,color:'#EF4444',desc:'اطلاعات اشتباه آشکار'},{range:'۳–۵',pct:33,color:'#F97316',desc:'کلی درست اما ناقص یا مبهم'},{range:'۶–۸',pct:58,color:'#EAB308',desc:'اطلاعات دقیق، سایزها و مدل‌ها مشخص'},{range:'۹–۱۰',pct:79,color:'#22C55E',desc:'مشخصات کامل با توضیح'},{range:'۱۱–۱۲',pct:96,color:'#16A34A',desc:'مشخصات + منبع + هشدار سازگاری'}],
+  B2:[{range:'۰–۲',pct:15,color:'#EF4444',desc:'کاملاً سطحی'},{range:'۳–۵',pct:40,color:'#F97316',desc:'چند نکته فنی بدون جزئیات واقعی'},{range:'۶–۷',pct:65,color:'#EAB308',desc:'جزئیاتی که نشان می‌دهد نویسنده با حوزه آشناست'},{range:'۸–۹',pct:85,color:'#22C55E',desc:'جزئیاتی از تجربه واقعی + خطاهای رایج'},{range:'۱۰',pct:100,color:'#16A34A',desc:'شرایط استثنا، نکات حرفه‌ای'}],
+  B3:[{range:'۰–۲',pct:15,color:'#EF4444',desc:'فقط تعریف، معایب پنهان'},{range:'۳–۴',pct:44,color:'#F97316',desc:'معایب گفته می‌شود اما ضعیف'},{range:'۵–۶',pct:69,color:'#EAB308',desc:'معایب صادقانه + شرایط عدم توصیه'},{range:'۷–۸',pct:94,color:'#16A34A',desc:'معایب کامل + هشدار ایمنی اگر YMYL'}],
+  C1:[{range:'۰–۲',pct:20,color:'#EF4444',desc:'جملات بلند پیچیده'},{range:'۳–۴',pct:44,color:'#F97316',desc:'بعضی جملات بلند'},{range:'۵–۶',pct:69,color:'#EAB308',desc:'کوتاه و خوانا، اما گاهی مبهم'},{range:'۷–۸',pct:94,color:'#16A34A',desc:'هر جمله یک ایده، اعداد دقیق'}],
+  C2:[{range:'۰–۲',pct:20,color:'#EF4444',desc:'فیلر آشکار: «همان‌طور که می‌دانید»'},{range:'۳–۴',pct:50,color:'#F97316',desc:'چند جمله فیلر'},{range:'۵–۶',pct:79,color:'#EAB308',desc:'عمدتاً تمیز'},{range:'۷',pct:100,color:'#16A34A',desc:'هر جمله اطلاعات جدید دارد'}],
+  C3:[{range:'۰–۱',pct:15,color:'#EF4444',desc:'خیلی رسمی یا خیلی عامیانه'},{range:'۲–۳',pct:50,color:'#EAB308',desc:'قابل قبول اما لحن ناهماهنگ'},{range:'۴–۵',pct:90,color:'#16A34A',desc:'مثل یک دوست مکانیک'}],
+  D1:[{range:'۰–۱',pct:20,color:'#EF4444',desc:'کلمه کلیدی ندارد'},{range:'۲',pct:50,color:'#EAB308',desc:'کلمه کلیدی در انتها'},{range:'۳',pct:75,color:'#22C55E',desc:'کلمه کلیدی در ابتدا + متا'},{range:'۴',pct:100,color:'#16A34A',desc:'عنوان ایده‌آل + متا CTR بالا'}],
+  D2:[{range:'۰–۱',pct:25,color:'#EF4444',desc:'هدینگ‌ها نامنطقی'},{range:'۲',pct:67,color:'#EAB308',desc:'H2 منطقی، H3 کم'},{range:'۳',pct:100,color:'#16A34A',desc:'H2 با کلمه کلیدی، H3 برای FAQ'}],
+  D3:[{range:'۰',pct:0,color:'#EF4444',desc:'بدون لینک'},{range:'۱–۲',pct:50,color:'#EAB308',desc:'لینک ضعیف'},{range:'۳',pct:100,color:'#16A34A',desc:'لینک‌های مرتبط، مقاله به صفحه محصول'}],
+  E1:[{range:'۰–۱',pct:15,color:'#EF4444',desc:'دیواره متن'},{range:'۲–۳',pct:50,color:'#EAB308',desc:'بعضی جداول یا لیست'},{range:'۴–۵',pct:90,color:'#16A34A',desc:'ساختار کامل، هشدارها برجسته'}],
+  E2:[{range:'۰',pct:0,color:'#EF4444',desc:'FAQ ندارد'},{range:'۱–۲',pct:30,color:'#F97316',desc:'FAQ کلی یا تکراری'},{range:'۳–۴',pct:70,color:'#EAB308',desc:'سوالات واقعی، بدون H3'},{range:'۵',pct:100,color:'#16A34A',desc:'H3 برای هر سوال، پاسخ مستقیم'}],
+};
+
+// SECTIONS with level tags
+// level: '70' = ضروری برای انتشار, '90' = برای ارتقا, team: true = دست تیم
+const SECTIONS = [
+  {id:'A',title:'اینتنت و ساختار',max:30,color:'#1B3A6B',criteria:[
+    {id:'A1',label:'جمله اول — مستقیم به اینتنت',max:10,level:'70',note:'پراهمیت‌ترین معیار'},
+    {id:'A2',label:'ساختار متناسب با فرمت',max:8,level:'70'},
+    {id:'A3',label:'نتیجه‌گیری عملی',max:7,level:'70',note:'ضعیف در ۸۰٪ مقالات فعلی'},
+    {id:'A4',label:'طول متناسب — بدون پرکن',max:5,level:'70'},
+  ]},
+  {id:'B',title:'محتوا و E-E-A-T',max:30,color:'#1A7A4A',criteria:[
+    {id:'B1',label:'دقت اطلاعات فنی',max:12,level:'70',note:'در YMYL اشتباه = رد فوری'},
+    {id:'B2',label:'سیگنال تجربه و تخصص',max:10,level:'90'},
+    {id:'B3',label:'صداقت و اعتماد',max:8,level:'90'},
+  ]},
+  {id:'C',title:'نگارش و زبان',max:20,color:'#E8500A',criteria:[
+    {id:'C1',label:'جملات روشن و مستقیم',max:8,level:'70'},
+    {id:'C2',label:'بدون فیلر و کلیشه',max:7,level:'70'},
+    {id:'C3',label:'تناسب زبان با مخاطب',max:5,level:'70'},
+  ]},
+  {id:'D',title:'سئو فنی',max:10,color:'#6D28D9',criteria:[
+    {id:'D1',label:'عنوان و متادیسکریپشن',max:4,level:'70'},
+    {id:'D2',label:'هدینگ‌های H2/H3',max:3,level:'70'},
+    {id:'D3',label:'لینک‌دهی داخلی',max:3,level:'70'},
+  ]},
+  {id:'E',title:'تجربه کاربری',max:10,color:'#D97706',criteria:[
+    {id:'E1',label:'خوانایی بصری',max:5,level:'70'},
+    {id:'E2',label:'FAQ درست',max:5,level:'70',note:'H3 = Featured Snippet'},
+  ]},
+];
+
+const ALL_CRIT = SECTIONS.flatMap(s=>s.criteria);
+
+// ══ STATE ══════════════════════════════════════════════════════════════════════
+let scores={},redFlags={},elemState={},currentPageType='',currentFormat='',currentMode='manual',levelFilter='all';
+let aiKey=sessionStorage.getItem('akey')||'';
+let aiReasonings={};
+ALL_CRIT.forEach(c=>{scores[c.id]=0;});
+ELEMENTS.forEach(e=>{elemState[e.id]=null;}); // null=none, 'writer', 'team'
+
+// ══ INIT ══════════════════════════════════════════════════════════════════════
+function init(){
+  loadCustomCriteria();
+  loadCustomRedlines();
+  renderRedlines();
+  renderSections();
+  renderElements();
+  updateKeyBtn();
+  updateTotal();
+  updateWriterDatalist();
+}
+
+// ══ PAGE TYPE ═════════════════════════════════════════════════════════════════
+function setPageType(type){
+  currentPageType=type;
+  document.querySelectorAll('.pt-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  // show format selector only for blog
+  const fmtWrap=document.getElementById('fmtWrap');
+  fmtWrap.className='fmt-select-wrap'+(type==='blog'?' show':'');
+  if(type==='blog') renderFormatTags();
+  // re-render sections with type-specific weights
+  renderSections();
+  updateTotal();
+}
+
+function renderFormatTags(){
+  const el=document.getElementById('fmtTags');
+  el.innerHTML=BLOG_FORMATS.map(f=>`<span class="fmt-tag${currentFormat===f.id?' active':''}" onclick="setFormat('${f.id}',this)">${f.label}</span>`).join('');
+}
+
+function setFormat(id,el){
+  currentFormat=id;
+  document.querySelectorAll('.fmt-tag').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ══ REDLINES ══════════════════════════════════════════════════════════════════
+function renderRedlines(){
+  document.getElementById('rlContainer').innerHTML=REDLINES.map((txt,i)=>`
+    <div class="rl-item${redFlags[i]?' checked':''}" onclick="toggleRL(${i})">
+      <input type="checkbox" ${redFlags[i]?'checked':''} onclick="event.stopPropagation();toggleRL(${i})">
+      <label style="cursor:pointer">${txt}</label>
+    </div>`).join('');
+  document.getElementById('rlWarn').className='rl-warn'+(hasRed()?' show':'');
+}
+function toggleRL(i){redFlags[i]=!redFlags[i];renderRedlines();updateTotal();}
+function hasRed(){return Object.values(redFlags).some(Boolean);}
+
+// ══ SECTIONS ══════════════════════════════════════════════════════════════════
+function getWeights(){
+  const w={};ALL_CRIT.forEach(c=>{w[c.id]=c.max;});
+  if(currentPageType==='product'){w.B1=14;w.B2=7;w.A3=5;}
+  else if(currentPageType==='category'){w.B1=13;w.A1=10;w.A3=5;}
+  else if(currentPageType==='blog'){
+    if(currentFormat==='comparison'){w.A3=8;w.B3=10;w.A2=9;}
+    else if(currentFormat==='howto'||currentFormat==='stepbystep'){w.B1=13;w.B2=11;w.A2=9;}
+    else if(currentFormat==='review'){w.B2=11;w.B3=11;w.A3=8;}
+  }
+  // normalize to 100
+  const total=ALL_CRIT.reduce((a,c)=>a+(w[c.id]||c.max),0);
+  if(total!==100){const scale=100/total;ALL_CRIT.forEach(c=>{w[c.id]=Math.round((w[c.id]||c.max)*scale);});}
+  return w;
+}
+
+function renderSections(){
+  const weights=getWeights();
+  const container=document.getElementById('sectionsContainer');
+  container.innerHTML=SECTIONS.map(sec=>{
+    const show=levelFilter==='all'||sec.criteria.some(c=>levelFilter==='70'?c.level==='70':c.level==='90');
+    if(!show) return '';
+    return `<div class="sec-block">
+      <div class="sec-hdr" style="background:${sec.color}" onclick="toggleSec('body-${sec.id}')">
+        <div class="sec-hdr-info">
+          <span class="sec-hdr-title">${sec.title}</span>
+        </div>
+        <span class="sec-hdr-score" id="secScore-${sec.id}">0 / ${sec.criteria.reduce((a,c)=>a+(weights[c.id]||c.max),0)}</span>
+      </div>
+      <div class="sec-body" id="body-${sec.id}">
+        <div class="pbar"><div class="pfill" id="secBar-${sec.id}" style="background:${sec.color};width:0%"></div></div>
+        ${sec.criteria.map(c=>{
+          if(levelFilter==='70'&&c.level!=='70') return '';
+          if(levelFilter==='90'&&c.level!=='90') return '';
+          return renderCrit(c,sec.color,weights[c.id]||c.max);
+        }).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderCrit(c,color,max){
+  const rub=RUBRICS[c.id]||[];
+  const rubHtml=rub.map(r=>`<div class="rub-row"><div class="r-score" style="color:${r.color}">${r.range}</div><div class="r-bar-col"><div class="r-bar"><div class="r-fill" style="width:${r.pct}%;background:${r.color}"></div></div></div><div class="r-desc">${r.desc}</div></div>`).join('');
+  const lvlBadge=c.level==='70'?'<span class="lvl-badge l70">۷۰</span>':'<span class="lvl-badge l90">★۹۰</span>';
+  return `<div class="crit${c.level==='90'?' l90-crit':''}" id="crit-${c.id}">
+    <div class="crit-top">
+      <div class="crit-info">
+        <div class="crit-label">${c.id} — ${c.label} ${lvlBadge}</div>
+        ${c.note?`<div class="crit-note">${c.note}</div>`:''}
+        <span class="rub-toggle" onclick="toggleRub('rub-${c.id}')">📋 روبریک</span>
+      </div>
+      <div class="crit-right">
+        <div class="score-disp" id="disp-${c.id}" style="color:${color}">0</div>
+        <div class="score-max">از ${max}</div>
+        <input type="range" min="0" max="${max}" value="${scores[c.id]||0}" id="range-${c.id}" oninput="setScore('${c.id}',+this.value,'${color}',${max})">
+      </div>
+    </div>
+    <div class="ai-reason" id="reason-${c.id}"></div>
+    <div class="rub-box" id="rub-${c.id}">${rubHtml}</div>
+  </div>`;
+}
+
+function toggleSec(id){const el=document.getElementById(id);el.style.display=el.style.display==='none'?'block':'none';}
+function toggleRub(id){document.getElementById(id).classList.toggle('open');}
+
+// ══ SCORE ═════════════════════════════════════════════════════════════════════
+function setScore(id,val,color,max){
+  scores[id]=val;
+  const d=document.getElementById('disp-'+id);if(d) d.textContent=val;
+  const r=document.getElementById('range-'+id);if(r) r.value=val;
+  SECTIONS.forEach(sec=>{
+    if(sec.criteria.find(c=>c.id===id)){
+      const weights=getWeights();
+      const sc=sec.criteria.reduce((a,c)=>a+(scores[c.id]||0),0);
+      const secMax=sec.criteria.reduce((a,c)=>a+(weights[c.id]||c.max),0);
+      const pct=Math.round(sc/secMax*100);
+      const el=document.getElementById('secScore-'+sec.id);if(el) el.textContent=sc+' / '+secMax;
+      const bar=document.getElementById('secBar-'+sec.id);if(bar) bar.style.width=pct+'%';
+    }
+  });
+  updateTotal();
+}
+
+function updateTotal(){
+  const hasRl=hasRed();
+  const total=hasRl?0:ALL_CRIT.reduce((a,c)=>a+(scores[c.id]||0),0);
+  // writer score = total minus team-only criteria (currently all criteria are writer's)
+  // But team elements impact final perception
+  const writerScore=total; // same for now — team elements are tracked separately
+
+  const pill=document.getElementById('totalPill');
+  pill.textContent=hasRl?'🚫':total;
+
+  let bg,verdict;
+  if(hasRl){bg='#C0392B';verdict='⛔ رد شد';}
+  else if(total>=90){bg='#D97706';verdict='★ عالی — سطح ۹۰';}
+  else if(total>=70){bg='#1A7A4A';verdict='✓ قابل انتشار — سطح ۷۰';}
+  else if(total>0){bg='#E8500A';verdict='↩ بازنویسی لازم';}
+  else{bg='#E8500A';verdict='—';}
+
+  pill.style.background=bg;
+  const chip=document.getElementById('verdictChip');
+  chip.textContent=verdict;chip.style.background=bg;chip.style.color='#fff';
+
+  const ws=document.getElementById('writerScorePill');
+  if(ws) ws.textContent=hasRl?'—':writerScore;
+
+  const ln=document.getElementById('levelNote');
+  if(ln){
+    if(total>=90) ln.textContent='✓ معیارهای سطح ۷۰ و ۹۰ هر دو رعایت شده — نویسنده پاداش کامل دریافت می‌کند';
+    else if(total>=70) ln.textContent='✓ سطح ۷۰ رعایت شده — برای رسیدن به ۹۰ معیارهای نارنجی را تقویت کنید';
+    else ln.textContent='معیارهای ضروری (سطح ۷۰) هنوز کامل نشده';
+  }
+}
+
+// ══ LEVEL FILTER ══════════════════════════════════════════════════════════════
+function setLevelFilter(f){
+  levelFilter=f;
+  document.querySelectorAll('.level-tab').forEach((t,i)=>{
+    const filters=['all','70','90'];
+    t.classList.toggle('active',filters[i]===f);
+  });
+  renderSections();
+}
+
+// ══ ELEMENTS ══════════════════════════════════════════════════════════════════
+function renderElements(){
+  document.getElementById('elementsGrid').innerHTML=ELEMENTS.map(e=>`
+    <div class="elem-item${elemState[e.id]?' checked '+elemState[e.id]:''}" id="elem-${e.id}">
+      <div class="elem-icon">${e.icon}</div>
+      <div class="elem-name">${e.name}</div>
+      <div class="elem-note">${e.note}</div>
+      <span class="lvl-badge ${e.level==='90'?'l90':'l70'}" style="display:inline-block;margin-top:3px">${e.level==='90'?'★۹۰':'۷۰'}</span>
+      <div class="elem-toggle">
+        <button class="elem-btn w${elemState[e.id]==='writer'?' active':''}" onclick="setElem('${e.id}','writer',this)">نویسنده</button>
+        ${e.team?`<button class="elem-btn t${elemState[e.id]==='team'?' active':''}" onclick="setElem('${e.id}','team',this)">تیم</button>`:''}
+      </div>
+    </div>`).join('');
+}
+
+function setElem(id,type,btn){
+  // toggle: if same, remove; else set
+  if(elemState[id]===type){elemState[id]=null;}
+  else{elemState[id]=type;}
+  renderElements();
+}
+
+// ══ MODE ══════════════════════════════════════════════════════════════════════
+function setMode(m){
+  currentMode=m;
+  document.getElementById('modeManual').className='mode-btn'+(m==='manual'?' active':'');
+  document.getElementById('modeAI').className='mode-btn'+(m==='ai'?' active':'');
+  document.getElementById('aiPanel').className='ai-panel'+(m==='ai'?' show':'');
+}
+
+// ══ AI ════════════════════════════════════════════════════════════════════════
+function buildPrompt(content){
+  const typeLabel=PAGE_TYPES[currentPageType]?.label||'نامشخص';
+  const typeNotes={
+    product:'کاربر آماده خرید است. A1 سخت: اگر ۵۰ کلمه اول درباره سایت→A1 حداکثر ۳. B1 مهم‌ترین.',
+    category:'صفحه دسته‌بندی. A1 سخت. B1 اهمیت بالا.',
+    blog:'بلاگ. فرمت: '+(currentFormat||'عمومی'),
+    landing:'لندینگ/هوم‌پیج. E1 و CTA مهم‌تر.',
+  };
+  return `ارزیاب محتوای سایت اتوموبی (لوازم یدکی خودرو).
+نوع صفحه: ${typeLabel} — ${typeNotes[currentPageType]||''}
+متن: ---\n${content.slice(0,5000)}\n---
+رو‌بریک:
+A1(10):0-2=بی‌ربط|3-4=کلی|5-6=موضوع|7-8=اینتنت|9-10=دقیق
+A2(8):0-2=نامنطقی|3-4=کلی|5-6=متناسب|7-8=دقیق
+A3(7):0-1=ندارد|2-3=مبهم|4-5=توصیه کلی|6-7=توصیه مشخص
+A4(5):0-1=پرکن|2-3=بعضی|4-5=تمیز
+B1(12):0-2=اشتباه|3-5=ناقص|6-8=دقیق|9-10=کامل|11-12=+منبع
+B2(10):0-2=سطحی|3-5=چند نکته|6-7=آشنا|8-9=واقعی|10=حرفه‌ای
+B3(8):0-2=تعریف|3-4=ضعیف|5-6=صادق|7-8=کامل+هشدار
+C1(8):0-2=پیچیده|3-4=بلند|5-6=خوانا|7-8=دقیق
+C2(7):0-2=فیلر|3-4=چند|5-6=تمیز|7=بدون
+C3(5):0-1=ناهماهنگ|2-3=قابل قبول|4-5=دوست مکانیک
+D1(4):0-1=بدون KW|2=انتها|3=ابتدا+متا|4=ایده‌آل
+D2(3):0-1=نامنطقی|2=H2|3=H2+H3
+D3(3):0=بدون|1-2=ضعیف|3=مرتبط
+E1(5):0-1=دیوار متن|2-3=بعضی|4-5=کامل
+E2(5):0=بدون|1-2=کلی|3-4=واقعی|5=H3+مستقیم
+فقط JSON:{"scores":{"A1":0,"A2":0,"A3":0,"A4":0,"B1":0,"B2":0,"B3":0,"C1":0,"C2":0,"C3":0,"D1":0,"D2":0,"D3":0,"E1":0,"E2":0},"reasoning":{"A1":"","A2":"","A3":"","A4":"","B1":"","B2":"","B3":"","C1":"","C2":"","C3":"","D1":"","D2":"","D3":"","E1":"","E2":""},"redlines":[],"summary":""}`;
+}
+
+async function runAI(){
+  const content=document.getElementById('contentInput').value.trim();
+  if(!content||content.length<80){alert('لطفاً متن را وارد کنید');return;}
+  if(!aiKey||!aiKey.startsWith('sk-')){openKeyModal(true);return;}
+  const btn=document.getElementById('aiBtn'),status=document.getElementById('aiStatus');
+  btn.disabled=true;btn.innerHTML='<span class="spinner"></span> در حال تحلیل...';status.textContent='';
+  const steps=['بررسی خطوط قرمز...','ارزیابی اینتنت...','تحلیل محتوا...','بررسی نگارش...','نهایی‌سازی...'];
+  let si=0;const timer=setInterval(()=>{if(si<steps.length)status.textContent=steps[si++];},800);
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':aiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:buildPrompt(content)}]})});
+    clearInterval(timer);
+    if(res.status===401){aiKey='';sessionStorage.removeItem('akey');updateKeyBtn();throw new Error('API Key نامعتبر — دوباره وارد کنید');}
+    if(!res.ok){const e=await res.json();throw new Error(e.error?.message||'خطا: '+res.status);}
+    const data=await res.json();
+    const text=data.content?.map(c=>c.text||'').join('')||'';
+    const match=text.match(/\{[\s\S]*\}/);
+    if(!match) throw new Error('فرمت پاسخ نامعتبر');
+    const result=JSON.parse(match[0]);
+    ALL_CRIT.forEach(c=>{
+      const v=result.scores[c.id]??0;
+      setScore(c.id,v,getSectionColor(c.id),c.max);
+      const rEl=document.getElementById('reason-'+c.id);
+      if(rEl&&result.reasoning[c.id]){rEl.textContent=result.reasoning[c.id];rEl.className='ai-reason show';}
+      document.getElementById('crit-'+c.id)?.classList.add('has-ai');
+    });
+    if(result.redlines?.length){status.textContent='⚠️ خطوط قرمز: '+result.redlines.join(' | ');status.style.color='#C0392B';}
+    else{status.textContent='✓ تحلیل کامل شد';status.style.color='#1A7A4A';}
+    if(result.summary) document.getElementById('editorNote').value=result.summary;
+    aiReasonings=result.reasoning||{};
+  }catch(err){clearInterval(timer);status.textContent='⚠️ '+err.message;status.style.color='#C0392B';}
+  finally{btn.disabled=false;btn.innerHTML='🤖 دریافت پیشنهاد AI';}
+}
+
+function getSectionColor(id){return SECTIONS.find(s=>s.criteria.find(c=>c.id===id))?.color||'#1B3A6B';}
+
+// ══ API KEY ═══════════════════════════════════════════════════════════════════
+function updateKeyBtn(){const btn=document.getElementById('keyBtn');if(aiKey?.startsWith('sk-')){btn.className='key-btn ok';btn.textContent='🔑 Key ✓';}else{btn.className='key-btn bad';btn.textContent='🔑 API Key';}}
+function openKeyModal(req=false){document.getElementById('keyInp').value=aiKey||'';document.getElementById('keyOverlay').classList.add('show');document.getElementById('keyCancelBtn').style.display=req?'none':'';setTimeout(()=>document.getElementById('keyInp').focus(),100);}
+function confirmKey(){const v=document.getElementById('keyInp').value.trim();if(!v.startsWith('sk-')){alert('Key باید با sk- شروع شود');return;}aiKey=v;sessionStorage.setItem('akey',v);document.getElementById('keyOverlay').classList.remove('show');updateKeyBtn();}
+function toggleEye(){const i=document.getElementById('keyInp');i.type=i.type==='password'?'text':'password';}
+document.getElementById('keyOverlay').addEventListener('click',function(e){if(e.target===this)this.classList.remove('show');});
+document.getElementById('contentInput').addEventListener('input',function(){document.getElementById('charCount').textContent=this.value.length.toLocaleString('fa-IR')+' کاراکتر';});
+
+// ══ SAVE ══════════════════════════════════════════════════════════════════════
+function saveRecord(){
+  const title=document.getElementById('meta-title').value.trim();
+  const writer=document.getElementById('meta-writer').value.trim();
+  if(!title){alert('عنوان را وارد کنید');return;}
+  if(!writer){alert('نام نویسنده را وارد کنید');return;}
+  if(!currentPageType){alert('نوع صفحه را انتخاب کنید');return;}
+
+  const hasRl=hasRed();
+  const total=hasRl?0:ALL_CRIT.reduce((a,c)=>a+(scores[c.id]||0),0);
+  const verdict=hasRl?'رد':total>=90?'عالی':total>=70?'قابل انتشار':'بازنویسی';
+  const articleId=document.getElementById('meta-articleid').value.trim();
+
+  const hist=getHist();
+
+  // check if article already exists
+  const existingIdx=articleId?hist.findIndex(r=>r.articleId===articleId):-1;
+
+  const version={
+    date:new Date().toLocaleDateString('fa-IR'),
+    time:new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}),
+    total,verdict,
+    scores:{...scores},
+    elements:{...elemState},
+    editorNote:document.getElementById('editorNote').value,
+    mode:currentMode,hasAI:Object.keys(aiReasonings).length>0,
+  };
+
+  if(existingIdx>=0){
+    // add new version to existing article
+    hist[existingIdx].versions.unshift(version);
+    hist[existingIdx].total=total;
+    hist[existingIdx].verdict=verdict;
+    hist[existingIdx].lastDate=version.date;
+  } else {
+    const rec={
+      id:Date.now(),
+      articleId:articleId||'art-'+Date.now(),
+      title,writer,
+      pageType:currentPageType,
+      format:currentFormat,
+      url:document.getElementById('meta-url').value,
+      total,verdict,
+      lastDate:version.date,
+      versions:[version],
+    };
+    hist.unshift(rec);
+  }
+
+  localStorage.setItem('amobi_v3',JSON.stringify(hist));
+  renderHistory();
+  updateWriterDatalist();
+  alert('✓ ذخیره شد'+(existingIdx>=0?' (نسخه جدید اضافه شد)':''));
+}
+
+// ══ HISTORY ═══════════════════════════════════════════════════════════════════
+const getHist=()=>{try{return JSON.parse(localStorage.getItem('amobi_v3')||'[]');}catch(e){return [];}};
+let hFilterWriter='all',hFilterType='all';
+
+function filterHistory(writer,btn){
+  hFilterWriter=writer;
+  document.querySelectorAll('.hist-filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHistory();
+}
+
+function filterByType(type,btn){
+  hFilterType=type;
+  document.querySelectorAll('#typeFilters .hist-filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHistory();
+}
+
+function renderHistory(){
+  const hist=getHist();
+  const filtered=hist.filter(r=>{
+    if(hFilterWriter!=='all'&&r.writer!==hFilterWriter) return false;
+    if(hFilterType!=='all'&&r.pageType!==hFilterType) return false;
+    return true;
+  });
+
+  const vc={'عالی':'#D97706','قابل انتشار':'#1A7A4A','بازنویسی':'#E8500A','رد':'#C0392B'};
+  const typeIcons={product:'🛒',category:'📂',landing:'🎯',blog:'📝'};
+
+  // update writer filters
+  const writers=[...new Set(hist.map(r=>r.writer))];
+  document.getElementById('writerFilters').innerHTML=writers.map(w=>`<button class="hist-filter${hFilterWriter===w?' active':''}" onclick="filterHistory('${w}',this)">${w}</button>`).join('');
+
+  const el=document.getElementById('historyList');
+  if(!filtered.length){el.innerHTML='<div class="empty">نتیجه‌ای یافت نشد</div>';return;}
+
+  el.innerHTML=`
+    <div style="display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px">
+      <button onclick="exportCSV()" style="background:#1B3A6B;color:#fff;border:none;border-radius:6px;padding:5px 11px;font-family:inherit;font-size:11px;cursor:pointer">⬇ CSV</button>
+      <button onclick="clearHist()" style="background:#EF4444;color:#fff;border:none;border-radius:6px;padding:5px 11px;font-family:inherit;font-size:11px;cursor:pointer">🗑</button>
+    </div>
+    ${filtered.map(r=>{
+      const vers=r.versions||[];
+      const first=vers[vers.length-1];
+      const last=vers[0];
+      const improved=vers.length>1&&last.total>first.total;
+      return `<div class="hist-row" onclick="toggleVersions('hv-${r.id}')">
+        <div class="hist-main">
+          <div>
+            <div class="hist-title">
+              ${typeIcons[r.pageType]||''} ${r.title}
+              ${r.format?`<span style="font-size:9px;background:#EFF6FF;color:#1E40AF;border-radius:8px;padding:1px 6px;margin-right:4px">${r.format}</span>`:''}
+            </div>
+            <div class="hist-meta">${r.writer} · ${r.lastDate} · ${vers.length} نسخه${improved?` · <span style="color:#1A7A4A">↑ بهبود</span>`:''}</div>
+          </div>
+          <div class="hist-badge" style="background:${vc[r.verdict]||'#6B7280'}">${r.total}</div>
+        </div>
+        <div class="hist-versions" id="hv-${r.id}" style="display:none">
+          ${vers.map((v,i)=>`
+            <div class="ver-row">
+              <span class="ver-badge" style="background:${vc[v.verdict]||'#6B7280'}">${v.total}</span>
+              <span style="color:#374151">${v.verdict}</span>
+              <span class="ver-arrow">·</span>
+              <span>${v.date} ${v.time}</span>
+              <span class="ver-arrow">·</span>
+              <span style="color:${v.hasAI?'#1E40AF':'#1A7A4A'}">${v.hasAI?'AI':'دستی'}</span>
+              ${i===vers.length-1?'<span style="background:#F3F4F6;color:#6B7280;border-radius:8px;padding:1px 6px;font-size:9px">نسخه اول</span>':''}
+              ${i===0&&vers.length>1?'<span style="background:#D1FAE5;color:#065F46;border-radius:8px;padding:1px 6px;font-size:9px">آخرین</span>':''}
+            </div>`).join('')}
+          <button onclick="loadRecord(${r.id});event.stopPropagation()" style="margin-top:6px;font-size:10px;background:#1B3A6B;color:#fff;border:none;border-radius:5px;padding:4px 10px;cursor:pointer;font-family:inherit">بارگذاری</button>
+        </div>
+      </div>`;
+    }).join('')}`;
+}
+
+function toggleVersions(id){const el=document.getElementById(id);if(el) el.style.display=el.style.display==='none'?'block':'none';}
+
+function loadRecord(id){
+  const hist=getHist();
+  const rec=hist.find(r=>r.id===id);
+  if(!rec) return;
+  const v=rec.versions[0]; // load latest
+  document.getElementById('meta-title').value=rec.title||'';
+  document.getElementById('meta-writer').value=rec.writer||'';
+  document.getElementById('meta-url').value=rec.url||'';
+  document.getElementById('meta-articleid').value=rec.articleId||'';
+  document.getElementById('editorNote').value=v.editorNote||'';
+  setPageType2(rec.pageType);
+  ALL_CRIT.forEach(c=>{setScore(c.id,v.scores[c.id]||0,getSectionColor(c.id),c.max);});
+  Object.assign(elemState,v.elements||{});
+  renderElements();
+  switchTab('score');
+}
+
+function setPageType2(type){
+  currentPageType=type;
+  document.querySelectorAll('.pt-btn').forEach((b,i)=>{
+    b.classList.toggle('active',['product','category','landing','blog'][i]===type);
+  });
+  document.getElementById('fmtWrap').className='fmt-select-wrap'+(type==='blog'?' show':'');
+  renderSections();updateTotal();
+}
+
+// ══ WRITERS STATS ══════════════════════════════════════════════════════════════
+function renderWritersTab(){
+  const hist=getHist();
+  const writers={};
+  hist.forEach(r=>{
+    if(!writers[r.writer]) writers[r.writer]={name:r.writer,articles:[],total70:0,total90:0,totalArticles:0};
+    const w=writers[r.writer];
+    const firstVer=r.versions[r.versions.length-1];
+    const lastVer=r.versions[0];
+    w.articles.push({title:r.title,firstScore:firstVer.total,lastScore:lastVer.total,pageType:r.pageType,verdict:lastVer.verdict,versions:r.versions.length});
+    w.totalArticles++;
+    if(lastVer.total>=90) w.total90++;
+    else if(lastVer.total>=70) w.total70++;
+  });
+
+  const el=document.getElementById('writersList2');
+  if(!Object.keys(writers).length){el.innerHTML='<div class="empty">هنوز داده‌ای ثبت نشده</div>';return;}
+
+  el.innerHTML=Object.values(writers).map(w=>{
+    const avg=w.articles.length?Math.round(w.articles.reduce((a,r)=>a+r.lastScore,0)/w.articles.length):0;
+    const improved=w.articles.filter(a=>a.versions>1&&a.lastScore>a.firstScore).length;
+    const vc={'عالی':'#D97706','قابل انتشار':'#1A7A4A','بازنویسی':'#E8500A','رد':'#C0392B'};
+    return `<div class="writer-card">
+      <div class="writer-name">👤 ${w.name}</div>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="stat-num">${w.totalArticles}</div><div class="stat-label">کل مقالات</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#D97706">${w.total90}</div><div class="stat-label">سطح ۹۰+</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#1A7A4A">${w.total70}</div><div class="stat-label">سطح ۷۰–۸۹</div></div>
+        <div class="stat-box"><div class="stat-num">${avg}</div><div class="stat-label">میانگین</div></div>
+      </div>
+      ${improved>0?`<div style="font-size:10px;color:#1A7A4A;margin-top:6px">↑ ${improved} مقاله بعد از ویرایش بهبود پیدا کرده</div>`:''}
+      <div class="type-bar" style="margin-top:10px">
+        ${w.articles.slice(0,5).map(a=>`<div class="type-row">
+          <div class="type-name" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${a.title.slice(0,18)}...</div>
+          <div class="type-fill" style="width:${a.lastScore*1.4}px"></div>
+          <div class="type-score">${a.lastScore} ${a.versions>1?`(اول: ${a.firstScore})`:''}
+            <span class="ver-badge" style="background:${vc[a.verdict]||'#6B7280'};font-size:8px">${a.verdict}</span>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ══ UTILS ═════════════════════════════════════════════════════════════════════
+function updateWriterDatalist(){
+  const hist=getHist();
+  const writers=[...new Set(hist.map(r=>r.writer))];
+  document.getElementById('writersList').innerHTML=writers.map(w=>`<option value="${w}">`).join('');
+}
+
+function exportCSV(){
+  const hist=getHist();
+  const rows=[['عنوان','نویسنده','نوع صفحه','فرمت','تاریخ','نسخه‌ها','آخرین امتیاز','نتیجه']];
+  hist.forEach(r=>{rows.push([r.title,r.writer,PAGE_TYPES[r.pageType]?.label||r.pageType,r.format||'',r.lastDate,r.versions.length,r.total,r.verdict]);});
+  const csv='\uFEFF'+rows.map(r=>r.map(c=>`"${(c||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='atomobi.csv';a.click();
+}
+
+function clearHist(){if(confirm('همه داده‌ها پاک شود؟')){localStorage.removeItem('amobi_v3');renderHistory();renderWritersTab();}}
+
+// ══ TABS ══════════════════════════════════════════════════════════════════════
+function switchTab(name){
+  document.querySelectorAll('.tab-btn').forEach((t,i)=>t.classList.toggle('active',['score','history','writers','settings'][i]===name));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.id==='tab-'+name));
+  if(name==='history') renderHistory();
+  if(name==='writers') renderWritersTab();
+  if(name==='settings') renderSettings();
+}
+
+// ══ SETTINGS ══════════════════════════════════════════════════════════════════
+
+// Load custom criteria from localStorage if exists
+function loadCustomCriteria() {
+  try {
+    const saved = localStorage.getItem('amobi_criteria');
+    if (saved) {
+      const custom = JSON.parse(saved);
+      custom.forEach(sec => {
+        const s = SECTIONS.find(x => x.id === sec.id);
+        if (s) s.criteria = sec.criteria;
+      });
+      ALL_CRIT.length = 0;
+      SECTIONS.flatMap(s => s.criteria).forEach(c => ALL_CRIT.push(c));
+      ALL_CRIT.forEach(c => { if (scores[c.id] === undefined) scores[c.id] = 0; });
+    }
+  } catch(e) {}
+  // load custom rubrics
+  try {
+    const saved = localStorage.getItem('amobi_rubrics');
+    if (saved) {
+      const custom = JSON.parse(saved);
+      Object.keys(custom).forEach(id => { RUBRICS[id] = custom[id]; });
+    }
+  } catch(e) {}
+}
+
+function loadCustomRedlines() {
+  try {
+    const saved = localStorage.getItem('amobi_redlines');
+    if (saved) {
+      const custom = JSON.parse(saved);
+      REDLINES.length = 0;
+      custom.forEach(r => REDLINES.push(r));
+    }
+  } catch(e) {}
+}
+
+function renderSettings() {
+  const totalWeight = ALL_CRIT.reduce((a, c) => a + (c.max || 0), 0);
+  const indEl = `<div class="total-indicator ${totalWeight === 100 ? 'total-ok' : 'total-bad'}">جمع وزن‌ها: ${totalWeight} از ۱۰۰</div>`;
+
+  const PALETTE = ['#EF4444','#F97316','#EAB308','#22C55E','#16A34A','#1B3A6B','#6D28D9','#D97706','#E8500A','#1A7A4A'];
+
+  function rubricEditorHtml(cid) {
+    const rows = RUBRICS[cid] || [];
+    const rowsHtml = rows.map((r, ri) => `
+      <div class="rub-erow" id="re-${cid}-${ri}">
+        <input type="text" value="${r.range}" id="rrange-${cid}-${ri}" placeholder="۰–۲">
+        <input type="number" min="0" max="100" value="${r.pct}" id="rpct-${cid}-${ri}" placeholder="20">
+        <div class="color-picker-wrap">
+          <div class="color-dot" style="background:${r.color}" id="rdot-${cid}-${ri}"
+            onclick="openColorMenu('${cid}',${ri},this)" title="${r.color}"></div>
+        </div>
+        <input type="text" value="${r.desc}" id="rdesc-${cid}-${ri}" placeholder="توضیح این بازه امتیاز...">
+        <button class="rub-del" onclick="deleteRubRow('${cid}',${ri})" title="حذف">×</button>
+      </div>`).join('');
+    return `
+      <div class="rub-editor">
+        <div class="rub-editor-hdr" onclick="toggleRubEditor('rbe-${cid}')">
+          📋 روبریک (${rows.length} بازه) — کلیک برای ویرایش
+          <span id="rbe-arrow-${cid}">▼</span>
+        </div>
+        <div class="rub-editor-body" id="rbe-${cid}">
+          <div class="rub-col-labels">
+            <div class="rub-col-lbl">بازه امتیاز</div>
+            <div class="rub-col-lbl">درصد</div>
+            <div class="rub-col-lbl">رنگ</div>
+            <div class="rub-col-lbl" style="text-align:right">توضیح</div>
+            <div class="rub-col-lbl"></div>
+          </div>
+          <div id="rbe-rows-${cid}">${rowsHtml}</div>
+          <button class="btn-add-rub" onclick="addRubRow('${cid}')">+ افزودن بازه</button>
+        </div>
+      </div>`;
+  }
+
+  document.getElementById('settingsCriteria').innerHTML = indEl + SECTIONS.map(sec => `
+    <div style="margin-bottom:14px">
+      <div style="font-size:12px;font-weight:bold;color:${sec.color};margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid ${sec.color}">${sec.title}</div>
+      ${sec.criteria.map((c, ci) => `
+        <div class="setting-crit" id="sc-${c.id}">
+          <div class="setting-crit-header">
+            <span class="setting-crit-id">${c.id}</span>
+            <span style="font-size:11px;color:#374151;font-weight:500">${c.label}</span>
+          </div>
+          <div class="setting-row">
+            <div>
+              <label style="font-size:10px;color:#6B7280;display:block;margin-bottom:2px">لیبل</label>
+              <input class="setting-inp" type="text" value="${c.label}" id="slabel-${c.id}" placeholder="نام معیار">
+            </div>
+            <div>
+              <label style="font-size:10px;color:#6B7280;display:block;margin-bottom:2px">یادداشت</label>
+              <input class="setting-inp" type="text" value="${c.note||''}" id="snote-${c.id}" placeholder="توضیح کوتاه (اختیاری)">
+            </div>
+            <div>
+              <label style="font-size:10px;color:#6B7280;display:block;margin-bottom:2px">سطح</label>
+              <select class="setting-sel" id="slevel-${c.id}">
+                <option value="70" ${c.level==='70'?'selected':''}>✓ سطح ۷۰ — ضروری</option>
+                <option value="90" ${c.level==='90'?'selected':''}>★ سطح ۹۰ — ارتقا</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:10px;color:#6B7280;display:block;margin-bottom:2px">وزن</label>
+              <input class="setting-inp" type="number" min="1" max="30" value="${c.max}" id="smax-${c.id}" style="text-align:center;direction:ltr">
+            </div>
+          </div>
+          ${rubricEditorHtml(c.id)}
+          <div style="text-align:left;margin-top:6px">
+            <button class="del-btn" onclick="deleteCriterion('${sec.id}','${c.id}')">حذف معیار</button>
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+
+  // redlines
+  document.getElementById('settingsRedlines').innerHTML = REDLINES.map((rl, i) => `
+    <div class="rl-setting-row">
+      <input class="rl-setting-inp" type="text" value="${rl}" id="rl-${i}">
+      <button class="del-btn" onclick="deleteRedline(${i})">حذف</button>
+    </div>`).join('');
+}
+
+
+function saveSettings() {
+  // read criterion fields
+  SECTIONS.forEach(sec => {
+    sec.criteria.forEach(c => {
+      const label = document.getElementById('slabel-'+c.id)?.value.trim();
+      const note  = document.getElementById('snote-'+c.id)?.value.trim();
+      const level = document.getElementById('slevel-'+c.id)?.value;
+      const max   = parseInt(document.getElementById('smax-'+c.id)?.value);
+      if (label) c.label = label;
+      c.note  = note || '';
+      if (level) c.level = level;
+      if (!isNaN(max) && max > 0) c.max = max;
+    });
+  });
+
+  // read rubric rows from UI
+  saveRubricsFromUI();
+
+  // save redlines
+  const newRL = [];
+  document.querySelectorAll('[id^="rl-"]').forEach(inp => { if(inp.value.trim()) newRL.push(inp.value.trim()); });
+  REDLINES.length = 0; newRL.forEach(r => REDLINES.push(r));
+
+  const totalWeight = ALL_CRIT.reduce((a, c) => a + c.max, 0);
+  const msg = document.getElementById('settingsMsg');
+
+  if (totalWeight !== 100) {
+    msg.textContent = `⚠️ جمع وزن‌ها ${totalWeight} است — باید ۱۰۰ باشد`;
+    msg.style.color = '#C0392B';
+    renderSettings();
+    return;
+  }
+
+  // persist all
+  localStorage.setItem('amobi_criteria', JSON.stringify(SECTIONS.map(s => ({id:s.id,criteria:s.criteria}))));
+  localStorage.setItem('amobi_redlines', JSON.stringify([...REDLINES]));
+  localStorage.setItem('amobi_rubrics',  JSON.stringify(RUBRICS));
+
+  msg.textContent = '✓ تغییرات ذخیره شد';
+  msg.style.color = '#1A7A4A';
+  setTimeout(() => { msg.textContent = ''; }, 3000);
+
+  // rebuild ALL_CRIT
+  ALL_CRIT.length = 0;
+  SECTIONS.flatMap(s => s.criteria).forEach(c => ALL_CRIT.push(c));
+  ALL_CRIT.forEach(c => { if (scores[c.id] === undefined) scores[c.id] = 0; });
+
+  renderSettings();
+  renderSections();
+  renderRedlines();
+}
+
+function resetSettings() {
+  if (!confirm('همه تغییرات به حالت پیش‌فرض برگردد؟')) return;
+  localStorage.removeItem('amobi_criteria');
+  localStorage.removeItem('amobi_redlines');
+  localStorage.removeItem('amobi_rubrics');
+  location.reload();
+}
+
+function deleteCriterion(secId, critId) {
+  if (!confirm(`معیار ${critId} حذف شود؟`)) return;
+  const sec = SECTIONS.find(s => s.id === secId);
+  if (sec) sec.criteria = sec.criteria.filter(c => c.id !== critId);
+  ALL_CRIT.length = 0;
+  SECTIONS.flatMap(s => s.criteria).forEach(c => ALL_CRIT.push(c));
+  renderSettings();
+  renderSections();
+}
+
+function addCriterion() {
+  // find which section to add to (prompt)
+  const secOptions = SECTIONS.map((s,i) => `${i+1}. ${s.title}`).join('\n');
+  const choice = prompt(`به کدام بخش اضافه شود؟\n${secOptions}\n\nشماره را وارد کن:`);
+  const idx = parseInt(choice) - 1;
+  if (isNaN(idx) || idx < 0 || idx >= SECTIONS.length) return;
+
+  const sec = SECTIONS[idx];
+  const label = prompt('لیبل معیار جدید:');
+  if (!label?.trim()) return;
+  const maxStr = prompt('حداکثر امتیاز (عدد):','5');
+  const max = parseInt(maxStr);
+  if (isNaN(max) || max < 1) return;
+
+  // generate ID
+  const existingIds = sec.criteria.map(c => c.id);
+  let newId = sec.id + (sec.criteria.length + 1);
+  while (existingIds.includes(newId)) newId += '_new';
+
+  sec.criteria.push({ id: newId, label: label.trim(), max, level: '70', note: '' });
+  scores[newId] = 0;
+  ALL_CRIT.length = 0;
+  SECTIONS.flatMap(s => s.criteria).forEach(c => ALL_CRIT.push(c));
+  renderSettings();
+  renderSections();
+}
+
+function addRedline() {
+  const txt = prompt('متن خط قرمز جدید:');
+  if (!txt?.trim()) return;
+  REDLINES.push(txt.trim());
+  renderSettings();
+  renderRedlines();
+}
+
+function deleteRedline(i) {
+  if (!confirm('این خط قرمز حذف شود؟')) return;
+  REDLINES.splice(i, 1);
+  renderSettings();
+  renderRedlines();
+}
+
+// ══ RUBRIC EDITOR ═════════════════════════════════════════════════════════════
+
+function toggleRubEditor(id) {
+  const body  = document.getElementById(id);
+  const arrow = document.getElementById(id.replace('rbe-','rbe-arrow-'));
+  if (!body) return;
+  body.classList.toggle('open');
+  if (arrow) arrow.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+const PALETTE = ['#EF4444','#F97316','#EAB308','#22C55E','#16A34A','#1B3A6B','#6D28D9','#D97706','#E8500A','#1A7A4A'];
+let activeColorMenu = null;
+
+function openColorMenu(cid, ri, dotEl) {
+  if (activeColorMenu) { activeColorMenu.remove(); activeColorMenu = null; }
+  const menu = document.createElement('div');
+  menu.className = 'color-menu';
+  menu.style.position = 'fixed';
+  const rect = dotEl.getBoundingClientRect();
+  menu.style.top  = (rect.bottom + 4) + 'px';
+  menu.style.left = Math.max(4,(rect.left - 40)) + 'px';
+  PALETTE.forEach(color => {
+    const opt = document.createElement('div');
+    opt.className = 'color-option';
+    opt.style.background = color;
+    opt.title = color;
+    opt.onclick = (e) => {
+      e.stopPropagation();
+      dotEl.style.background = color;
+      dotEl.setAttribute('data-color', color);
+      menu.remove(); activeColorMenu = null;
+    };
+    menu.appendChild(opt);
+  });
+  document.body.appendChild(menu);
+  activeColorMenu = menu;
+  setTimeout(() => document.addEventListener('click', () => {
+    if (activeColorMenu) { activeColorMenu.remove(); activeColorMenu = null; }
+  }, {once:true}), 50);
+}
+
+function addRubRow(cid) {
+  if (!RUBRICS[cid]) RUBRICS[cid] = [];
+  const ri = RUBRICS[cid].length;
+  RUBRICS[cid].push({ range:'', pct:50, color:'#EAB308', desc:'' });
+  const container = document.getElementById('rbe-rows-' + cid);
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'rub-erow';
+  div.id = `re-${cid}-${ri}`;
+  div.innerHTML = `
+    <input type="text" id="rrange-${cid}-${ri}" placeholder="۰–۲">
+    <input type="number" min="0" max="100" value="50" id="rpct-${cid}-${ri}">
+    <div class="color-picker-wrap">
+      <div class="color-dot" style="background:#EAB308" id="rdot-${cid}-${ri}" onclick="openColorMenu('${cid}',${ri},this)"></div>
+    </div>
+    <input type="text" id="rdesc-${cid}-${ri}" placeholder="توضیح این بازه...">
+    <button class="rub-del" onclick="deleteRubRow('${cid}',${ri})">×</button>`;
+  container.appendChild(div);
+  const hdr = document.getElementById('rbe-'+cid)?.previousElementSibling;
+  if (hdr) hdr.querySelector('span:first-child') && (hdr.childNodes[0].textContent = `📋 روبریک (${RUBRICS[cid].length} بازه) — کلیک برای ویرایش`);
+}
+
+function deleteRubRow(cid, ri) {
+  saveRubricsFromUI();
+  if (!RUBRICS[cid] || !RUBRICS[cid][ri]) return;
+  RUBRICS[cid].splice(ri, 1);
+  localStorage.setItem('amobi_rubrics', JSON.stringify(RUBRICS));
+  renderSettings();
+  setTimeout(() => {
+    const b = document.getElementById('rbe-'+cid);
+    if (b) { b.classList.add('open'); }
+    const a = document.getElementById('rbe-arrow-'+cid);
+    if (a) a.textContent = '▲';
+  }, 20);
+}
+
+function saveRubricsFromUI() {
+  ALL_CRIT.forEach(c => {
+    const cid = c.id;
+    const rows = [];
+    let ri = 0;
+    while (document.getElementById(`rdesc-${cid}-${ri}`) !== null) {
+      const range = document.getElementById(`rrange-${cid}-${ri}`)?.value.trim() || '';
+      const pct   = parseInt(document.getElementById(`rpct-${cid}-${ri}`)?.value) || 50;
+      const dot   = document.getElementById(`rdot-${cid}-${ri}`);
+      const color = dot ? (dot.getAttribute('data-color') || dot.style.backgroundColor || '#EAB308') : '#EAB308';
+      const desc  = document.getElementById(`rdesc-${cid}-${ri}`)?.value.trim() || '';
+      rows.push({ range, pct, color, desc });
+      ri++;
+    }
+    if (ri > 0) RUBRICS[cid] = rows;
+  });
+}
+
+
+init();
+</script>
+</body>
+</html>
